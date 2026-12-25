@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moovie影牛官网_影牛观影社区_影牛在线电影资源</title>
+<meta name="description" content="moovie影牛官网是影牛观影社区官方站点，提供影牛在线电影资源检索、影单推荐、影评灵感与观影指南，汇聚影牛用户共同分享的华语与全球佳片。">
+<meta name="keywords" content="moovie影牛官网,影牛观影社区,影牛在线电影资源">
+<link rel="canonical" href="https://www.moovie-yingniu.example/">
+<meta property="og:title" content="moovie影牛官网_影牛观影社区_影牛在线电影资源">
+<meta property="og:description" content="moovie影牛官网：影牛观影社区官方站点，影牛在线电影资源检索与影单推荐平台。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#c2185b;
+  --brand-2:#7b1fa2;
+  --brand-soft:#fbe6ee;
+  --ink:#1d1c2b;
+  --ink-2:#4a4860;
+  --line:#e3e0ec;
+  --bg:#f6f5fa;
+  --card:#ffffff;
+  --gold:#e2a03f;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(29,28,43,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{width:92%;max-width:1180px;margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.18rem;letter-spacing:.01em}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:.9rem;font-weight:700;
+}
+.logo span.dot{color:var(--brand)}
+nav.main ul{display:flex;gap:1.4rem;list-style:none;font-size:.95rem;color:var(--ink-2)}
+nav.main a{position:relative;padding:.2rem 0;transition:color .2s}
+nav.main a:hover,nav.main a:focus{color:var(--brand)}
+nav.main a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--brand);transition:width .25s}
+nav.main a:hover::after,nav.main a:focus::after{width:100%}
+.nav-cta{
+  padding:.58rem 1.15rem;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.9rem;font-weight:600;box-shadow:0 6px 16px rgba(194,24,91,.28);transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(194,24,91,.35)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);transition:.25s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2b1030 0%,#5b1450 45%,#8d1660 100%);color:#fff}
+.hero::before{
+  content:"";position:absolute;inset:-30% -10% auto auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(226,160,63,.28),transparent 62%);pointer-events:none;
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:4.4rem 0 4.8rem}
+.hero .eyebrow{display:inline-block;font-size:.82rem;letter-spacing:.14em;padding:.35rem .85rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);margin-bottom:1.1rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.05rem);line-height:1.24;font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#ffd9a0}
+.hero p.lead{margin-top:1.1rem;font-size:1.02rem;color:rgba(255,255,255,.8);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.7rem}
+.btn-primary{padding:.82rem 1.7rem;border-radius:999px;background:#fff;color:var(--brand);font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.22)}
+.btn-ghost{padding:.82rem 1.5rem;border-radius:999px;border:1px solid rgba(255,255,255,.42);color:#fff;font-weight:600;transition:background .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.55rem;font-weight:800;color:#ffd9a0}
+.hero-stats span{font-size:.84rem;color:rgba(255,255,255,.68)}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hero-visual figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.16);background:#1f1029}
+.hero-visual figure:nth-child(1){grid-row:span 2}
+.hero-visual img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .5s}
+.hero-visual figure:nth-child(1) img{aspect-ratio:3/5}
+.hero-visual figure:hover img{transform:scale(1.06)}
+
+/* section common */
+section{padding:4.2rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.2rem}
+.sec-head .kicker{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-top:.55rem;font-weight:800;letter-spacing:-.01em}
+.sec-head p{margin-top:.8rem;color:var(--ink-2);font-size:.98rem}
+.alt{background:var(--card)}
+
+/* film grid + filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  padding:.45rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(194,24,91,.24)}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.4rem .5rem .4rem 1rem;background:#fff}
+.search-box input{border:none;outline:none;font-size:.9rem;width:11rem;background:transparent;color:var(--ink)}
+.search-box button{padding:.35rem .95rem;border-radius:999px;background:var(--brand);color:#fff;font-size:.82rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s;position:relative;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-media{position:relative;overflow:hidden;background:#eee}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-tag{position:absolute;top:.75rem;left:.75rem;background:rgba(29,28,43,.78);color:#fff;font-size:.74rem;padding:.28rem .7rem;border-radius:999px;backdrop-filter:blur(4px)}
+.card-body{padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.06rem;font-weight:700}
+.card-body p{font-size:.9rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-2);padding-top:.5rem;border-top:1px dashed var(--line)}
+.act{display:flex;gap:.4rem}
+.icon-btn{display:inline-flex;align-items:center;gap:.28rem;font-size:.82rem;color:var(--ink-2);padding:.28rem .55rem;border-radius:8px;transition:.2s}
+.icon-btn:hover{background:var(--brand-soft);color:var(--brand)}
+.icon-btn.liked{color:var(--brand);font-weight:700}
+.icon-btn.saved{color:var(--brand-2);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:2.6rem;color:var(--ink-2);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* story / timeline */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.figure-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.figure-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.timeline{list-style:none;display:flex;flex-direction:column;gap:1.15rem;margin-top:1.2rem}
+.timeline li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.timeline .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:.82rem;font-weight:700;flex:0 0 auto}
+.timeline h3{font-size:1rem;margin-bottom:.15rem}
+.timeline p{font-size:.9rem;color:var(--ink-2)}
+
+/* community voices */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.voice{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;transition:transform .25s,box-shadow .25s}
+.voice:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.voice header{display:flex;align-items:center;gap:.7rem}
+.voice header img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.voice header strong{font-size:.94rem}
+.voice header small{display:block;color:var(--ink-2);font-size:.78rem}
+.voice p{font-size:.9rem;color:var(--ink-2)}
+.voice .stars{color:var(--gold);font-size:.88rem;letter-spacing:.1em}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:.8rem;max-width:52rem}
+details.qa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.2rem;transition:border-color .2s}
+details.qa[open]{border-color:var(--brand);box-shadow:0 6px 18px rgba(194,24,91,.08)}
+details.qa summary{list-style:none;cursor:pointer;padding:.95rem 0;font-weight:700;font-size:.98rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::after{content:"+";color:var(--brand);font-size:1.3rem;font-weight:600;transition:transform .25s}
+details.qa[open] summary::after{transform:rotate(45deg)}
+details.qa p{padding:0 0 1.05rem;font-size:.92rem;color:var(--ink-2)}
+
+/* join / cta band */
+.band{background:linear-gradient(135deg,#241026,#5c1450);color:#fff;border-radius:24px;padding:3rem 2.4rem;text-align:center;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:auto -20% -60% auto;width:50vw;height:50vw;background:radial-gradient(circle,rgba(226,160,63,.24),transparent 60%)}
+.band h2{font-size:clamp(1.4rem,2.8vw,1.95rem);font-weight:800}
+.band p{color:rgba(255,255,255,.78);max-width:38rem;margin:.9rem auto 1.8rem;font-size:.97rem}
+.join-form{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.join-form input{padding:.8rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;min-width:16rem;outline:none}
+.join-form input::placeholder{color:rgba(255,255,255,.6)}
+.join-form input:focus{border-color:#ffd9a0}
+.join-form button{padding:.8rem 1.8rem;border-radius:999px;background:#ffd9a0;color:#3a0f2c;font-weight:700}
+.form-msg{position:relative;z-index:1;margin-top:.9rem;font-size:.88rem;color:#ffd9a0;min-height:1.4em}
+
+/* footer */
+footer.site{background:#1a1424;color:rgba(255,255,255,.72);padding:3.2rem 0 1.6rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.foot-grid h3{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;font-size:.88rem}
+.foot-grid a:hover{color:#ffd9a0}
+.foot-brand p{font-size:.88rem;margin-top:.7rem;max-width:22rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem}
+
+/* to top + toast */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 22px rgba(194,24,91,.35);opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#1d1c2b;color:#fff;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.28s;z-index:100;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.4rem 0}
+  .hero-visual{max-width:520px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .voices{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:0 12px 24px rgba(29,28,43,.08)}
+  nav.main.open{max-height:340px}
+  nav.main ul{flex-direction:column;gap:0;padding:.5rem 4%}
+  nav.main a{display:block;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .nav-cta{display:none}
+  .two-col{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .voices{grid-template-columns:1fr}
+  .band{padding:2.2rem 1.3rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:3rem 0}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.3rem}
+  .hero-stats b{font-size:1.25rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="moovie影牛官网首页">
+      <span class="logo-mark">影牛</span>
+      <span>moovie影牛<span class="dot">官网</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#films">影牛片单</a></li>
+        <li><a href="#about">社区故事</a></li>
+        <li><a href="#voices">牛友说</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入影牛</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <i></i><i></i><i></i>
+    </button>
+    <a class="nav-cta" href="#join">免费观影打卡</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">影牛观影社区 · 官方站点</span>
+        <h1 id="heroTitle">moovie影牛官网：把好的电影，<em>当成一场共同经历</em></h1>
+        <p class="lead">在影牛，我们不做冷冰冰的片库堆砌，而是把每部片子放进人群里谈。影牛观影社区收录华语新作与全球佳片，影牛在线电影资源按主题整理成可检索的影单，让你从“想看”一路走到“看完还想说两句”。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#films">浏览影牛片单</a>
+          <a class="btn-ghost" href="#about">了解社区故事</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>4,860+</b><span>影牛片单条目</span></div>
+          <div><b>92万</b><span>影牛社区牛友</span></div>
+          <div><b>17</b><span>主题放映单元</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="false">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=70" alt="影牛观影社区影院银幕与观众席实拍" loading="lazy">
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=70" alt="影牛官网电影胶片与放映器材特写" loading="lazy">
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=70" alt="影牛社区牛友在客厅观看电影的日常场景" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="films" class="alt" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Yingniu Playlist</span>
+        <h2 id="filmsTitle">影牛片单：按情绪挑选的影牛在线电影资源</h2>
+        <p>我们相信选片比找片更难。影牛官网把影牛在线电影资源按“想被治愈”“想被点燃”“想看懂世界”三条线索重新编排，配合真实的牛友评分与短评，帮你三分钟定下今晚看什么。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片单类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="治愈" aria-pressed="false">治愈</button>
+        <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" data-filter="纪录片" aria-pressed="false">纪录片</button>
+        <button class="chip" data-filter="动画" aria-pressed="false">动画</button>
+        <form class="search-box" id="searchForm" role="search" aria-label="搜索影牛片单">
+          <label class="sr-only" for="searchInput">搜索片单</label>
+          <input id="searchInput" type="search" placeholder="搜索片名或关键词" autocomplete="off">
+          <button type="submit">筛选</button>
+        </form>
+      </div>
+
+      <div class="grid" id="filmGrid">
+        <article class="card" data-type="治愈" data-name="海边旧书店 治愈 小镇">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=800&q=70" alt="影牛治愈片单《海边旧书店》封面：雨后海边小镇街道" loading="lazy">
+            <span class="card-tag">治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>《海边旧书店》</h3>
+            <p>阴雨小镇里，一间不卖畅销书的书店悄悄收留了所有人。影牛牛友说，看着看着就把焦虑放下了。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.7</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="128"><span>赞</span> <b>128</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="悬疑" data-name="第七次回声 悬疑 推理">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=800&q=70" alt="影牛悬疑片单《第七次回声》封面：夜晚走廊里的微弱灯光" loading="lazy">
+            <span class="card-tag">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>《第七次回声》</h3>
+            <p>一栋老楼里同样的敲门声出现了七次，每次主角的记忆都不一样。适合两小时不看手机式的沉浸。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.2</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="96"><span>赞</span> <b>96</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="纪录片" data-name="凌晨四点的鱼市 纪录片 城市">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="影牛纪录片《凌晨四点的鱼市》封面：清晨城市街头的熙攘人群" loading="lazy">
+            <span class="card-tag">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>《凌晨四点的鱼市》</h3>
+            <p>跟着一位搬运工走完他的一天，影牛社区把它列为“重新理解城市”的第一课。</p>
+            <div class="card-meta">
+              <span>影牛评分 9.1</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="204"><span>赞</span> <b>204</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="动画" data-name="纸月亮飞船 动画 家庭">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=70" alt="影牛动画片单《纸月亮飞船》封面：夜间投影与光影画面" loading="lazy">
+            <span class="card-tag">动画</span>
+          </div>
+          <div class="card-body">
+            <h3>《纸月亮飞船》</h3>
+            <p>纯手绘质感的家庭动画，讲述兄妹俩用废纸糊出一艘船。影牛亲子场最常被点映的一部。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.9</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="163"><span>赞</span> <b>163</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="治愈" data-name="夏末放映厅 治愈 青春">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1615986201152-7686a4867f30?auto=format&fit=crop&w=800&q=70" alt="影牛治愈片单《夏末放映厅》封面：夏日傍晚的露天放映场地" loading="lazy">
+            <span class="card-tag">治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>《夏末放映厅》</h3>
+            <p>小镇最后的露天影院要拆了，一群高中生决定再放七场电影。影牛牛友评论里全是自己的十七岁。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.5</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="141"><span>赞</span> <b>141</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="悬疑" data-name="无声证词 悬疑 法庭">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="影牛悬疑片单《无声证词》封面：影院银幕前的剪影观众" loading="lazy">
+            <span class="card-tag">悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>《无声证词》</h3>
+            <p>一场没有证人的庭审，证据全在一盘被剪坏的录像带里。影牛推理角组织了三次线上复盘。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.4</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="118"><span>赞</span> <b>118</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="纪录片" data-name="手艺人的冬天 纪录片 匠人">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=70" alt="影牛纪录片《手艺人的冬天》封面：放映机胶片盘的细节" loading="lazy">
+            <span class="card-tag">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>《手艺人的冬天》</h3>
+            <p>四位匠人，一个冬天，没有旁白。影牛社区把它放在“慢慢看”单元的首位。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.8</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="187"><span>赞</span> <b>187</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="动画" data-name="云上的修补匠 动画 奇幻">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=70" alt="影牛动画片单《云上的修补匠》封面：光影中漂浮的云朵意象" loading="lazy">
+            <span class="card-tag">动画</span>
+          </div>
+          <div class="card-body">
+            <h3>《云上的修补匠》</h3>
+            <p>负责缝补云的人类学徒，遇上一朵不肯下雨的小云。影牛社区年度“最想重看”提名。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.6</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="152"><span>赞</span> <b>152</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="治愈" data-name="一个人吃饭也很认真 治愈 生活">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=70" alt="影牛治愈片单《一个人吃饭也很认真》封面：书页与日常生活的温暖画面" loading="lazy">
+            <span class="card-tag">治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>《一个人吃饭也很认真》</h3>
+            <p>十二集短篇，每集讲一个人为自己做的一顿饭。影牛牛友说这是最好的下饭片单。</p>
+            <div class="card-meta">
+              <span>影牛评分 8.3</span>
+              <span class="act">
+                <button class="icon-btn like" data-base="109"><span>赞</span> <b>109</b></button>
+                <button class="icon-btn save"><span>收藏</span></button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <div class="empty" id="emptyTip" hidden>没有匹配的影单片单，换个关键词试试，或点击“全部”查看影牛全部推荐。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap two-col">
+      <div class="figure-card">
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=70" alt="影牛观影社区线下主题放映活动现场，牛友围坐讨论电影" loading="lazy">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem">
+          <span class="kicker">Our Story</span>
+          <h2 id="aboutTitle">影牛观影社区是怎么长出来的</h2>
+          <p>影牛不是一天建成的。它从一个只有三十多人的观影群起步，靠一群愿意为电影认真写两段话的人慢慢撑大。影牛官网记录的就是这条路径：先有讨论，再有影单，最后才有影牛在线电影资源的系统化整理。</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="dot">01</span>
+            <div>
+              <h3>一间小小的客厅放映会</h3>
+              <p>起初每周六晚在成员家里投影一部电影，看完必须留下三句话的短评。影牛最早的评价体系就是这样养出来的。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot">02</span>
+            <div>
+              <h3>影单成为共同语言</h3>
+              <p>牛友们发现按情绪和主题选片效率更高，于是自发编出“雨天”“换城市”“一个人吃饭”等影单。影牛片单板块由此成型。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot">03</span>
+            <div>
+              <h3>官方站点把散落的资源收拢</h3>
+              <p>把分散的影评、片源线索与放映计划统一到 moovie影牛官网，做成可检索、可收藏的社区资产，是这几年最重要的一步。</p>
+            </div>
+          </li>
+          <li>
+            <span class="dot">04</span>
+            <div>
+              <h3>让影牛在线电影资源更透明</h3>
+              <p>我们坚持标注来源与使用方式，只推荐合规可获得的内容，也鼓励牛友报告失效链接，让每一次点开都有结果。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" class="alt" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Yingniu Voices</span>
+        <h2 id="voicesTitle">牛友说：影牛观影社区里的真实语气</h2>
+        <p>影牛的影评不追求考核式的标准格式，允许犹豫、跑题和偏爱。下面三条来自社区每周精选，展示的正是影牛牛友最日常的表达方式。</p>
+      </div>
+      <div class="voices">
+        <article class="voice">
+          <header>
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=70" alt="影牛牛友阿星的个人头像" loading="lazy">
+            <div><strong>阿星</strong><small>影牛社区老成员 · 入群六年</small></div>
+          </header>
+          <div class="stars" aria-label="五星">★★★★★</div>
+          <p>“我每次不知道看什么就翻影牛片单。它的好处是不催你，只把‘为什么这部适合今晚’写清楚。上周末跟着治愈单看了《海边旧书店》，哭完反而睡了个好觉。”</p>
+        </article>
+        <article class="voice">
+          <header>
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=70" alt="影牛牛友林深的个人头像" loading="lazy">
+            <div><strong>林深</strong><small>影牛推理角主理人</small></div>
+          </header>
+          <div class="stars" aria-label="四星半">★★★★☆</div>
+          <p>“影牛最难得的是讨论氛围。看完悬疑片不用先给结论，可以先说‘我没懂’。我们每季做一次集体复盘，把线索摊开重看，比一个人硬猜有意思得多。”</p>
+        </article>
+        <article class="voice">
+          <header>
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=70" alt="影牛牛友小满的个人头像" loading="lazy">
+            <div><strong>小满</strong><small>影牛亲子放映单元志愿者</small></div>
+          </header>
+          <div class="stars" aria-label="五星">★★★★★</div>
+          <p>“带七岁的女儿在影牛看动画专场，是我做过最值的一件事。她会问我为什么主角要哭，我也第一次发现电影原来可以这样被小孩读。”</p>
+        </article>
+      </div>
+      <p style="margin-top:1.8rem;font-size:.9rem;color:var(--ink-2)">想要让你的短评被选进影牛每周精选？在片单卡片上点击“收藏”，把你的观影记录留在影牛官网，我们会定期翻看社区里那些认真写下的两三句话。</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于 moovie影牛官网 的常见问题</h2>
+        <p>新人加入影牛社区最常问的几个问题，我们在这里统一说明，也欢迎牛友在社区反馈更多想了解的内容。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>影牛官网和影牛观影社区是什么关系？</summary>
+          <p>moovie影牛官网是影牛观影社区的官方对外站点，承担片单发布、社区推荐与资源索引的角色；日常讨论与短评沉淀发生在社区内部。两者共用同一套评价标准，你在官网看到的评分和评语都来自牛友真实反馈。</p>
+        </details>
+        <details class="qa">
+          <summary>影牛在线电影资源怎么使用才合适？</summary>
+          <p>影牛在线电影资源板块只提供信息整理与官方渠道指引，不托管影片文件。我们建议通过正规平台与线下放映活动观看，并在社区分享你的观后感，这也是影牛一直强调的“看完再说”的原则。</p>
+        </details>
+        <details class="qa">
+          <summary>影牛片单多久更新一次？</summary>
+          <p>主题影单按月更新，节日与季节单元会临时加更。每次更新都会保留旧卡片，方便牛友对照；如果你发现某部片的评语与现在的心境不合，可以在社区提修改建议。</p>
+        </details>
+        <details class="qa">
+          <summary>如何参与影牛的线下放映活动？</summary>
+          <p>活动信息会提前在官网“加入影牛”板块与社区公告同步发布。报名按先到先得，部分主题场会保留少量线上同步名额，方便不同城市的牛友一起看。</p>
+        </details>
+        <details class="qa">
+          <summary>我可以向影牛投稿影评吗？</summary>
+          <p>可以。影牛欢迎真话胜过漂亮话的短评与长文，投稿后由社区志愿者做基础整理，通过后进入影牛官网的“牛友说”候选池，每月选出三篇置顶展示。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="band">
+        <h2 id="joinTitle">加入影牛观影社区，开始你的下一场放映</h2>
+        <p>留下你的邮箱，我们会把每周影单、线下放映报名与牛友精选短评发给你。影牛不群发广告，只聊电影，随时可以退出。</p>
+        <form class="join-form" id="joinForm" novalidate>
+          <label class="sr-only" for="joinEmail">请输入邮箱地址</label>
+          <input id="joinEmail" type="email" placeholder="例如：you@example.com" required>
+          <button type="submit">订阅影牛影单</button>
+        </form>
+        <p class="form-msg" id="joinMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>moovie影牛官网</h3>
+        <p>影牛观影社区官方站点。整理影牛在线电影资源、发布主题影单与放映活动，让每次打开都有片子可看，有话可说。</p>
+      </div>
+      <div>
+        <h3>影牛栏目</h3>
+        <ul>
+          <li><a href="#films">影牛片单</a></li>
+          <li><a href="#about">社区故事</a></li>
+          <li><a href="#voices">牛友说</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>常看主题</h3>
+        <ul>
+          <li><a href="#films">治愈系影牛推荐</a></li>
+          <li><a href="#films">悬疑推理影单</a></li>
+          <li><a href="#films">影牛纪录片单元</a></li>
+          <li><a href="#films">影牛亲子动画场</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系影牛</h3>
+        <ul>
+          <li><a href="#join">影单订阅</a></li>
+          <li><a href="#join">线下放映报名</a></li>
+          <li><a href="#faq">投稿与反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 moovie影牛官网 · 影牛观影社区版权所有</span>
+      <span>内容整理与影牛在线电影资源索引，仅供观影参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#filmGrid .card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+  var currentKeyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type');
+      var name = card.getAttribute('data-name') || '';
+      var matchType = (currentFilter === 'all' || type === currentFilter);
+      var matchKey = (!currentKeyword || name.indexOf(currentKeyword) > -1);
+      var ok = matchType && matchKey;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    currentKeyword = searchInput.value.trim();
+    applyFilter();
+    if(currentKeyword){
+      showToast('已按“' + currentKeyword + '”筛选影牛片单');
+    }else{
+      showToast('已显示影牛全部推荐片单');
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    currentKeyword = searchInput.value.trim();
+    applyFilter();
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('b');
+      var base = parseInt(btn.getAttribute('data-base'), 10);
+      var liked = btn.classList.toggle('liked');
+      num.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已为这部影牛推荐点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.icon-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.querySelector('span').textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已收藏到你的影牛片单' : '已从影牛片单移除');
+    });
+  });
+
+  /* 订阅表单 */
+  var joinForm = document.getElementById('joinForm');
+  var joinEmail = document.getElementById('joinEmail');
+  var joinMsg = document.getElementById('joinMsg');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = joinEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      joinMsg.textContent = '请输入有效的邮箱地址，例如 you@example.com';
+      joinEmail.focus();
+      return;
+    }
+    joinMsg.textContent = '订阅成功，影牛每周影单会发送至 ' + v;
+    joinEmail.value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "moovie影牛官网",
+  "alternateName": "影牛观影社区",
+  "url": "https://www.moovie-yingniu.example/",
+  "description": "moovie影牛官网是影牛观影社区官方站点，提供影牛片单、影牛在线电影资源索引与影评推荐。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "影牛观影社区",
+    "url": "https://www.moovie-yingniu.example/",
+    "logo": "https://www.moovie-yingniu.example/logo.png"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.moovie-yingniu.example/#films?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+</body>
+</html>
